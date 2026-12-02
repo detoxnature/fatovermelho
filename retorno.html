@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retorno · Fato Vermelho</title>
+<style>
+  body { margin:0; font-family: system-ui, Arial, sans-serif; background:#111; color:#fff; line-height:1.6; }
+  main { max-width:720px; margin:0 auto; padding:24px 16px; }
+  h1 { color:#d62828; }
+  code { background:#222; padding:4px 8px; border-radius:4px; word-break:break-all; }
+</style>
+</head>
+<body>
+<main>
+<h1>Autorização recebida</h1>
+<p>Esta página recebe o retorno do TikTok depois da autorização do canal Fato Vermelho.</p>
+<p id="resultado">Aguardando o retorno do TikTok.</p>
+</main>
+<script>
+  const p = new URLSearchParams(location.search);
+  const codigo = p.get('code');
+  const erro = p.get('error');
+  const el = document.getElementById('resultado');
+  if (codigo) {
+    el.innerHTML = 'Código recebido. Copie e envie ao programa: <code></code>';
+    el.querySelector('code').textContent = codigo;
+  } else if (erro) {
+    el.textContent = 'O TikTok não autorizou o acesso (' + erro + '). Tente de novo.';
+  }
+</script>
+</body>
+</html>
